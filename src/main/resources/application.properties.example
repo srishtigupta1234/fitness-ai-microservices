@@ -1,0 +1,7 @@
+spring.application.name=
+server.port=
+spring.jpa.hibernate.ddl-auto=
+spring.jpa.database-platform=
+spring.datasource.username=
+spring.datasource.password=
+spring.datasource.url=
