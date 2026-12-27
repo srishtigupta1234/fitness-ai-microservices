@@ -1,59 +1,32 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
-
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-
-
-# Java
-target/
+@"
+# Java / Maven
+**/target/
+**/bin/
 *.class
-*.jar
 
-# IDE
-.idea/
-*.iml
-.settings/
-.classpath
-.project
+# Node
+node_modules/
+dist/
+build/
 
 # Environment variables
 .env
 .env.*
 !.env.example
 
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+
 # Logs
 *.log
-logs/
 
 # OS
 .DS_Store
 Thumbs.db
+"@ | Set-Content .gitignore
