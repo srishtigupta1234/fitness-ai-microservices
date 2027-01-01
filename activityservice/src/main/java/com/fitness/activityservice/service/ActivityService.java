@@ -1,6 +1,7 @@
 package com.fitness.activityservice.service;
 
 import org.jspecify.annotations.Nullable;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
 import com.fitness.activityservice.model.Activity;
@@ -9,6 +10,7 @@ import com.fitness.activityservice.request.ActivityRequest;
 import com.fitness.activityservice.response.ActivityResponse;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
 @RequiredArgsConstructor
@@ -16,6 +18,11 @@ public class ActivityService {
 	
 	private final ActivityRepository activityRepository;
 	private final UserValidationService userValidationService;
+	private final KafkaTemplate<String, Activity> kafkaTemplate;
+	
+	@Value("${kafka.topic.name}")
+	private String topicName;
+	
 	public ActivityResponse trackActivity(ActivityRequest request) {
 		Boolean isValidUser = userValidationService.validateUser(request.getUserId());
 		if(!isValidUser) {
@@ -30,6 +37,11 @@ public class ActivityService {
 				.additionalMetrics(request.getAdditionalMetrics())
 				.build();
 		Activity savedActivity = activityRepository.save(activity);
+		try {
+			kafkaTemplate.send(topicName, savedActivity.getUserId(),savedActivity);
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
 		return mapToResponse(savedActivity);
 	}
 

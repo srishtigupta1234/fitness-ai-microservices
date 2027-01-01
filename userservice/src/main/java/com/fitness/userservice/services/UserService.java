@@ -1,6 +1,4 @@
 package com.fitness.userservice.services;
-
-import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import com.fitness.userservice.model.User;
@@ -9,9 +7,11 @@ import com.fitness.userservice.request.RegisterRequest;
 import com.fitness.userservice.response.UserResponse;
 
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @AllArgsConstructor
+@Slf4j
 public class UserService {
 	
 	private final UserRepository userRepository;
@@ -52,6 +52,7 @@ public class UserService {
 	}
 
     public Boolean existByUserId(String userId) {
+      log.info("Calling User Service for {}", userId);
       return userRepository.existsById(userId);
     }
    
