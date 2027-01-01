@@ -3,3 +3,4 @@ server.port=
 spring.data.mongodb.uri=
 spring.data.mongodb.database=
 spring.jpa.hibernate.ddl-auto=
+eureka.client.serviceUrl.defaultZone=
